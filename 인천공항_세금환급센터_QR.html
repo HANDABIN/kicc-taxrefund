@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KICC Tax Refund Center | 인천공항 세금환급센터</title>
+  <meta name="description" content="인천공항 KICC 세금환급센터 안내 QR 랜딩페이지 - 한국어, 中文, 日本語, English" />
+  <style>
+    :root {
+      --bg:        #1a1a1a;
+      --bg2:       #242424;
+      --bg3:       #2d2d2d;
+      --red:       #e8001c;
+      --red-dark:  #b50016;
+      --orange:    #f7a600;
+      --white:     #ffffff;
+      --off-white: #f0f0f0;
+      --muted:     #9a9a9a;
+      --border:    #3a3a3a;
+      --radius:    16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: "Pretendard", "Noto Sans KR", "Noto Sans SC", "Noto Sans JP", "Noto Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--white);
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 14px 20px;
+      background: var(--bg2);
+      border-bottom: 3px solid var(--orange);
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      background: var(--red);
+      color: #fff;
+      font-weight: 900;
+      font-size: 16px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+    .brand-name {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .brand-name strong { color: var(--white); display: block; font-size: 16px; }
+
+    /* ── LANG SWITCH ── */
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .lang-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 700;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(232,0,28,0.4);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2a1010 50%, #1a1a1a 100%);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--red);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-top: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "TAX REFUND";
+      position: absolute;
+      right: -10px;
+      top: 10px;
+      font-size: 80px;
+      font-weight: 900;
+      color: rgba(232,0,28,0.07);
+      letter-spacing: -2px;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .hero-kicker {
+      font-size: 13px;
+      color: var(--orange);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--white);
+    }
+    .hero h1 span { color: var(--red); }
+    .hero-sub {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 680px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    /* ── FEATURE POINTS ── */
+    .points-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .point {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .point-icon {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    .point strong {
+      display: block;
+      font-size: 15px;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+    .point span {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── CURRENCY PILLS ── */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .pill {
+      padding: 7px 14px;
+      background: rgba(232,0,28,0.12);
+      border: 1px solid rgba(232,0,28,0.3);
+      color: #ff6677;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* ── QR PANEL ── */
+    .qr-panel {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--orange);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .qr-panel h2 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .qr-panel-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    input[type="url"] {
+      width: 100%;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13px;
+      color: var(--white);
+      outline: none;
+      font-family: inherit;
+    }
+    input[type="url"]:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(247,166,0,0.15);
+    }
+    input[type="url"]::placeholder { color: var(--muted); }
+    .btn {
+      border: 0;
+      background: var(--red);
+      color: #fff;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 11px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--red-dark); }
+    .btn.secondary {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .btn.secondary:hover { border-color: var(--orange); color: var(--orange); background: var(--bg3); }
+    .qr-box {
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .qr-url {
+      font-size: 11px;
+      color: var(--muted);
+      word-break: break-all;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+    .setup-list {
+      list-style: none;
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+    .setup-list li {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+      padding-left: 14px;
+      position: relative;
+    }
+    .setup-list li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      margin-top: 20px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: var(--red);
+      color: #fff;
+      font-weight: 900;
+      font-size: 14px;
+      border-radius: 8px;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+    .section-head h2 {
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+    }
+    .section-desc { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+    /* ── CARDS ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: var(--red); }
+    .card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── COMPARE ── */
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .compare-box {
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid var(--border);
+    }
+    .compare-box.good {
+      background: rgba(232,0,28,0.06);
+      border-color: rgba(232,0,28,0.25);
+    }
+    .compare-box.bad {
+      background: rgba(155,155,155,0.06);
+      border-color: var(--border);
+    }
+    .compare-box h3 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .compare-box.good h3 { color: var(--red); }
+    .compare-box.bad h3 { color: var(--muted); }
+    .compare-box ul {
+      list-style: none;
+    }
+    .compare-box ul li {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+      padding-left: 16px;
+      position: relative;
+    }
+    .compare-box.good ul li::before { content: "✓"; position: absolute; left: 0; color: var(--orange); font-weight: 700; }
+    .compare-box.bad ul li::before { content: "✗"; position: absolute; left: 0; color: #555; }
+
+    /* ── PROCESS ── */
+    .process-wrap {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+      position: relative;
+    }
+    .process-step {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+    .step-no {
+      display: inline-flex;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      background: var(--red);
+      color: #fff;
+      font-weight: 900;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .process-step h3 { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+    .process-step p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+    /* ── FLOW NOTES ── */
+    .note-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .flow-note {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--orange);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .flow-note strong { color: var(--orange); display: block; margin-bottom: 4px; font-size: 14px; }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .contact-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--red);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+    }
+    .contact-card h3 { font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+    .contact-card p { font-size: 16px; font-weight: 700; color: var(--orange); }
+
+    /* ── FOOTER ── */
+    .footer {
+      margin: 20px 0 8px;
+      padding: 20px 24px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--orange);
+      border-radius: var(--radius);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-badge {
+      background: var(--red);
+      color: #fff;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 5px;
+    }
+    .footer-info { font-size: 13px; color: var(--muted); }
+    .footer-info a { color: var(--orange); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .cards-grid, .contact-grid { grid-template-columns: 1fr 1fr; }
+      .points-grid { grid-template-columns: repeat(3, 1fr); }
+      .process-wrap { grid-template-columns: repeat(3, 1fr); }
+      .compare { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .topbar { padding: 12px 16px; }
+      .hero { padding: 20px; }
+      .hero h1 { font-size: 26px; }
+      .section { padding: 18px; }
+      .cards-grid, .contact-grid, .points-grid { grid-template-columns: 1fr; }
+      .process-wrap { grid-template-columns: repeat(2, 1fr); }
+      .note-grid { grid-template-columns: 1fr; }
+      .footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="brand-logo">
+      <div class="brand-badge">KICC</div>
+      <div class="brand-name">
+        <strong>Tax Refund Center</strong>
+        한국정보통신 · Korea Information &amp; Communications
+      </div>
+    </div>
+    <div class="lang-switch" aria-label="Language switcher">
+      <button class="lang-btn active" data-lang="ko">한국어</button>
+      <button class="lang-btn" data-lang="zh">中文</button>
+      <button class="lang-btn" data-lang="ja">日本語</button>
+      <button class="lang-btn" data-lang="en">English</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-kicker" id="heroKicker">인천국제공항 · Terminal 1 · Airside Gate 28</div>
+      <h1 id="heroTitle"></h1>
+      <p class="hero-sub" id="heroSub"></p>
+
+      <div class="hero-grid">
+        <div>
+          <div class="points-grid">
+            <div class="point">
+              <div class="point-icon">🛡️</div>
+              <strong id="safeTitle"></strong>
+              <span id="safeText"></span>
+            </div>
+            <div class="point">
+              <div class="point-icon">⭐</div>
+              <strong id="easyTitle"></strong>
+              <span id="easyText"></span>
+            </div>
+            <div class="point">
+              <div class="point-icon">⚡</div>
+              <strong id="fastTitle"></strong>
+              <span id="fastText"></span>
+            </div>
+          </div>
+          <div class="pill-row" id="currencyPills"></div>
+        </div>
+
+        <!-- QR PANEL -->
+        <div class="qr-panel">
+          <h2 id="qrTitle"></h2>
+          <p class="qr-panel-sub" id="qrDesc"></p>
+          <div class="input-row">
+            <input id="urlInput" type="url" placeholder="https://your-domain.com/kicc/" />
+            <button class="btn" id="updateBtn"></button>
+          </div>
+          <div class="qr-box">
+            <div id="qrPreview" style="width:220px;height:220px;margin:0 auto;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:13px;text-align:center;line-height:1.5;"></div>
+          </div>
+          <div class="qr-url" id="qrUrlText"></div>
+          <div class="btn-row">
+            <a class="btn secondary" id="dlBtn">⬇ QR PNG</a>
+          </div>
+          <ul class="setup-list" id="setupList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: SERVICE FEATURES -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2><span class="section-num">01</span><span id="feat01Title"></span></h2>
+          <p class="section-desc" id="feat01Desc"></p>
+        </div>
+      </div>
+      <div class="cards-grid" id="featCards"></div>
+      <div class="compare">
+        <div class="compare-box good">
+          <h3>🏆 <span id="goodTitle"></span></h3>
+          <ul id="goodList"></ul>
+        </div>
+        <div class="compare-box bad">
+          <h3>⚠ <span id="badTitle"></span></h3>
+          <ul id="badList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: PROMOTION -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2><span class="section-num">02</span><span id="promo01Title"></span></h2>
+          <p class="section-desc" id="promo01Desc"></p>
+        </div>
+      </div>
+      <div class="cards-grid" id="promoCards"></div>
+    </section>
+
+    <!-- SECTION 03: PROCESS -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2><span class="section-num">03</span><span id="proc01Title"></span></h2>
+          <p class="section-desc" id="proc01Desc"></p>
+        </div>
+      </div>
+      <div class="process-wrap" id="procSteps"></div>
+      <div class="note-grid" id="procNotes"></div>
+    </section>
+
+    <!-- SECTION 04: BUS -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2><span class="section-num">04</span><span id="bus01Title"></span></h2>
+          <p class="section-desc" id="bus01Desc"></p>
+        </div>
+      </div>
+      <div class="cards-grid" id="busCards"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2 id="contactTitle"></h2>
+        </div>
+      </div>
+      <div class="contact-grid" id="contactCards"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-brand">
+        <div class="footer-badge">KICC</div>
+        <div class="footer-info">
+          한국정보통신 (Korea Information &amp; Communications)<br>
+          <a href="https://easytaxfree.co.kr" target="_blank">easytaxfree.co.kr</a> · <a href="mailto:etrs@kicc.co.kr">etrs@kicc.co.kr</a>
+        </div>
+      </div>
+      <div class="footer-info" id="footerText" style="max-width:480px; text-align:right;"></div>
+    </footer>
+
+  </div><!-- /wrap -->
+
+  <script>
+    const C = {
+      ko: {
+        heroTitle: '인천공항 세금환급센터',
+        heroSub: '알리페이 / 위챗페이 공항 즉시환급 · 외화 현금 · 24시간 1:1 대면서비스',
+        safeTitle: '신뢰성 Safe',
+        safeText: '두눈으로 정확한 환급 확인',
+        easyTitle: '편의성 Easy',
+        easyText: '알리페이·위챗페이·CASH 간편 신속 서비스',
+        fastTitle: '실시간 Fast',
+        fastText: '키오스크 QR 스캔으로 실시간 환급 확인',
+        currencies: ['KRW', 'USD', 'CNY', 'JPY'],
+        qrTitle: 'QR 코드 생성',
+        qrDesc: '아래에 URL을 입력하면 QR코드가 자동 생성됩니다.',
+        updateBtn: 'QR 업데이트',
+        setupList: [
+          '① 이 HTML 파일을 웹서버에 업로드하세요.',
+          '② 공개된 URL을 아래 입력란에 입력하세요.',
+          '③ 생성된 QR 이미지를 배너·현수막·POP에 사용하세요.',
+          '④ 방문객이 QR 스캔 후 4개 언어 전환 가능합니다.',
+        ],
+        feat01Title: '공항 바로환급 서비스 특징',
+        feat01Desc: '알리페이/위챗페이 · 외화 현금 · 24시간 대면서비스 핵심 장점',
+        featCards: [
+          { title: '알리페이 / 위챗페이 환급', body: '자국통화로 간편하고 신속한 환급 · 출국 전 입금 확인 가능' },
+          { title: '공항환급 장점', body: '도심환급보다 안전하고 편리하며 빠른 실시간 환급서비스 보장' },
+          { title: '유인창구 + 키오스크', body: 'Gate 28 창구에서 4가지 권종 즉시 수령 · 키오스크 QR 스캔으로 빠른 처리' },
+        ],
+        goodTitle: '공항 즉시환급',
+        goodList: ['24시간 대면서비스로 정확한 환급 확인', '한국어·EN·中·日 다국어 지원', 'KRW·USD·CNY·JPY 선택 가능', '빠르고 안전하고 정확한 실시간 환급'],
+        badTitle: '도심/모바일 환급 비교',
+        badList: ['공항 내 직접 확인 불가', '구매 매장으로 별도 문의 필요', '세관확인 후 1달 이내 카드환급', '현장 환급수단 변경 불가'],
+        promo01Title: '외화 프로모션',
+        promo01Desc: '고액 현금환급 특별선물 · 알리페이/위챗페이 즉시환급',
+        promoCards: [
+          { title: '★ 특별 선물 프로모션', body: '공항 텍스리펀드 센터 창구에서 고액 현금 환급 시 특별 선물 증정 (₩500만~1,000만↑)' },
+          { title: '에어사이드 Gate 28 유인창구', body: '24시간 대면서비스 · 현장 즉시 지급 · KRW·USD·CNY·JPY 선택 가능' },
+          { title: '키오스크 실시간 환급', body: '알리페이·위챗페이 사용자 직접 신청 · 출국 전 입금 확인 가능' },
+        ],
+        proc01Title: '택스리펀드 이용절차',
+        proc01Desc: '환급 신청부터 수령까지 5단계 간편 프로세스',
+        procSteps: [
+          { title: '언어 선택', body: '키오스크 또는 이 페이지에서 원하는 언어를 선택하세요.' },
+          { title: '여권 스캔', body: '환급 처리를 위해 여권 스캔이 필요합니다.' },
+          { title: '영수증 스캔', body: '일반 영수증 불가 · 반드시 세금환급 영수증을 스캔하세요.' },
+          { title: '세관 확인', body: '환급액 ₩75,000 이상 또는 무작위 선정 시 세관 확인 필요' },
+          { title: '현금 수령', body: '승인 후 현금 또는 선택 통화를 즉시 수령하세요.' },
+        ],
+        noteLow: { title: '₩75,000 미만 또는 X 표시', text: 'STEP 01→02→03→05 · 세관 확인 불필요' },
+        noteHigh: { title: '₩75,000 이상', text: 'STEP 01→02→03→04(세관확인)→05' },
+        bus01Title: 'Easy Tax Free 투어버스',
+        bus01Desc: '쇼핑 후 공항 이동 무료 투어버스 서비스',
+        busCards: [
+          { title: '사전 예약', body: 'easytaxfree.co.kr 방문 또는 QR 스캔 후 예약 버튼 클릭' },
+          { title: '목적지', body: '신세계 영등포 타임스퀘어 텍스리펀드 센터 · 쇼핑 후 무료버스로 공항 이동' },
+          { title: '서비스 특징', body: '외화현금·알리페이·위챗페이 실시간 환급 가능 · 직원 상주 · 1:1 맞춤 서비스' },
+        ],
+        contactTitle: '문의 및 연락처',
+        contactCards: [
+          { title: '공식 웹사이트', body: 'easytaxfree.co.kr' },
+          { title: '이메일', body: 'etrs@kicc.co.kr' },
+          { title: '운영사', body: 'KICC · 한국정보통신' },
+        ],
+        footerText: 'KICC 세금환급 스토리보드 기반 통합 다국어 QR 랜딩페이지 · QR코드 하나로 4개 언어 전환 가능',
+        emptyMsg: 'URL을 입력하면 QR코드가 생성됩니다.',
+      },
+      zh: {
+        heroTitle: '仁川机场税退中心',
+        heroSub: '支付宝/微信支付机场即时退税 · 外币现金 · 24小时1:1人工服务',
+        safeTitle: '可靠性 Safe',
+        safeText: '亲眼确认准确退税',
+        easyTitle: '便利性 Easy',
+        easyText: '支付宝·微信·现金 简单快速服务',
+        fastTitle: '实时退税 Fast',
+        fastText: '通过自助机QR扫描实时退税确认',
+        currencies: ['KRW', 'USD', 'CNY', 'JPY'],
+        qrTitle: '生成 QR 码',
+        qrDesc: '输入URL后自动生成QR码。',
+        updateBtn: '更新QR',
+        setupList: ['① 将此HTML文件上传至您的服务器。','② 在下方输入公开URL。','③ 将生成的QR图像用于横幅、展板、POP。','④ 访客扫码后可切换4种语言。'],
+        feat01Title: '机场即时退税服务特色',
+        feat01Desc: '支付宝/微信支付 · 外币现金 · 24小时人工服务核心优势',
+        featCards: [
+          { title: '支付宝 / 微信支付退税', body: '以本国货币简单快速退税 · 出发前可确认到账' },
+          { title: '机场退税优势', body: '比市内退税更安全便利，保障快速实时退税服务' },
+          { title: '人工窗口 + 自助机', body: 'Gate 28窗口立即获取4种货币 · 自助机QR扫描快速处理' },
+        ],
+        goodTitle: '机场即时退税',
+        goodList: ['24小时人工服务准确确认退税', '韩·EN·中·日 多语言支持', '可选 KRW·USD·CNY·JPY', '快速安全准确的实时退税'],
+        badTitle: '与市内/手机退税比较',
+        badList: ['无法在机场直接确认', '需单独联系购买门店', '海关确认后1个月内卡退', '现场无法更改退税方式'],
+        promo01Title: '外币优惠活动',
+        promo01Desc: '大额现金退税特别礼品 · 支付宝/微信支付即时退税',
+        promoCards: [
+          { title: '★ 特别礼品活动', body: '在机场税退中心窗口办理大额现金退税即赠特别礼品 (₩500万~1000万↑)' },
+          { title: '隔离区 Gate 28 人工窗口', body: '24小时人工服务 · 现场即时付款 · 可选KRW·USD·CNY·JPY' },
+          { title: '自助机实时退税', body: '支付宝·微信支付用户直接申请 · 出发前可确认到账' },
+        ],
+        proc01Title: '退税使用流程',
+        proc01Desc: '从申请到领取的5步简易流程',
+        procSteps: [
+          { title: '选择语言', body: '在自助机或本页面选择您的语言。' },
+          { title: '护照扫描', body: '退税处理需要扫描护照。' },
+          { title: '收据扫描', body: '普通收据无效 · 必须扫描退税收据。' },
+          { title: '海关确认', body: '退税额₩75,000以上或随机抽选时需海关确认' },
+          { title: '领取现金', body: '审批后立即领取现金或所选货币。' },
+        ],
+        noteLow: { title: '₩75,000以下或标有X', text: 'STEP 01→02→03→05 · 无需海关确认' },
+        noteHigh: { title: '₩75,000以上', text: 'STEP 01→02→03→04(海关确认)→05' },
+        bus01Title: 'Easy Tax Free 旅游巴士',
+        bus01Desc: '购物后前往机场的免费旅游巴士服务',
+        busCards: [
+          { title: '提前预约', body: '访问 easytaxfree.co.kr 或扫码点击预约按钮' },
+          { title: '目的地', body: '新世界永登浦时代广场税退中心 · 购物后乘免费巴士前往机场' },
+          { title: '服务特色', body: '外币现金·支付宝·微信支付实时退税 · 专员驻场 · 1对1专属服务' },
+        ],
+        contactTitle: '联系方式',
+        contactCards: [
+          { title: '官方网站', body: 'easytaxfree.co.kr' },
+          { title: '电子邮件', body: 'etrs@kicc.co.kr' },
+          { title: '运营商', body: 'KICC · 韩国信息通信' },
+        ],
+        footerText: '基于KICC退税故事板的多语言QR落地页 · 一个QR码支持4种语言切换',
+        emptyMsg: '输入URL后将生成QR码。',
+      },
+      ja: {
+        heroTitle: '仁川空港税金還付センター',
+        heroSub: 'Alipay/WeChat Pay空港即時還付 · 外貨現金 · 24時間1対1対面サービス',
+        safeTitle: '信頼性 Safe',
+        safeText: '目の前で正確な還付を確認',
+        easyTitle: '利便性 Easy',
+        easyText: 'Alipay·WeChat·現金 簡単迅速サービス',
+        fastTitle: 'リアルタイム Fast',
+        fastText: 'キオスクQRスキャンでリアルタイム還付確認',
+        currencies: ['KRW', 'USD', 'CNY', 'JPY'],
+        qrTitle: 'QRコード生成',
+        qrDesc: 'URLを入力するとQRコードが自動生成されます。',
+        updateBtn: 'QR更新',
+        setupList: ['① このHTMLをウェブサーバーにアップロードしてください。','② 公開URLを入力してください。','③ 生成されたQR画像をバナー・POP等にご使用ください。','④ 来場者がQRをスキャンして4言語に切り替えられます。'],
+        feat01Title: '空港即時還付サービスの特長',
+        feat01Desc: 'Alipay/WeChat Pay · 外貨現金 · 24時間対面サービスの主なメリット',
+        featCards: [
+          { title: 'Alipay / WeChat Pay 還付', body: '自国通貨で簡単迅速な還付 · 出発前に入金確認可能' },
+          { title: '空港還付のメリット', body: '市内還付より安全で便利、リアルタイム還付サービスを保証' },
+          { title: '有人窓口 + キオスク', body: 'Gate 28窓口で4通貨を即時受取 · キオスクQRスキャンで迅速処理' },
+        ],
+        goodTitle: '空港即時還付',
+        goodList: ['24時間対面サービスで正確な還付確認', '韓·EN·中·日 多言語対応', 'KRW·USD·CNY·JPY 選択可能', '迅速・安全・正確なリアルタイム還付'],
+        badTitle: '市内/モバイル還付との比較',
+        badList: ['空港での直接確認不可', '購入店舗への別途問い合わせが必要', '税関確認後1ヶ月以内のカード還付', '現場での還付方法変更不可'],
+        promo01Title: '外貨プロモーション',
+        promo01Desc: '高額現金還付特別プレゼント · Alipay/WeChat Pay即時還付',
+        promoCards: [
+          { title: '★ 特別プレゼント企画', body: '空港税還付センター窓口で高額現金還付の方に特別プレゼント贈呈 (₩500万~1,000万↑)' },
+          { title: 'エアサイド Gate 28 有人窓口', body: '24時間対面サービス · 現場即時支払 · KRW·USD·CNY·JPY選択可能' },
+          { title: 'キオスクリアルタイム還付', body: 'Alipay·WeChat Payユーザーが直接申請 · 出発前に入金確認可能' },
+        ],
+        proc01Title: '税金還付ご利用手順',
+        proc01Desc: '申請から受取まで5ステップの簡単プロセス',
+        procSteps: [
+          { title: '言語選択', body: 'キオスクまたはこのページでお好みの言語を選択してください。' },
+          { title: 'パスポートスキャン', body: '還付処理にはパスポートのスキャンが必要です。' },
+          { title: '領収書スキャン', body: '通常レシート不可 · 必ず税金還付レシートをスキャンしてください。' },
+          { title: '税関確認', body: '還付額₩75,000以上またはランダム選定時は税関確認が必要' },
+          { title: '現金受取', body: '承認後、現金または選択した通貨を即時受取できます。' },
+        ],
+        noteLow: { title: '₩75,000未満またはX表示', text: 'STEP 01→02→03→05 · 税関確認不要' },
+        noteHigh: { title: '₩75,000以上', text: 'STEP 01→02→03→04(税関確認)→05' },
+        bus01Title: 'Easy Tax Free ツアーバス',
+        bus01Desc: 'ショッピング後の空港移動無料ツアーバスサービス',
+        busCards: [
+          { title: '事前予約', body: 'easytaxfree.co.kr にアクセスまたはQRスキャン後に予約ボタンをクリック' },
+          { title: '目的地', body: 'Shinsegae永登浦タイムスクエア税還付センター · ショッピング後に無料バスで空港へ' },
+          { title: 'サービスの特長', body: '外貨現金·Alipay·WeChat Payリアルタイム還付 · スタッフ常駐 · 1対1サポート' },
+        ],
+        contactTitle: 'お問い合わせ',
+        contactCards: [
+          { title: '公式ウェブサイト', body: 'easytaxfree.co.kr' },
+          { title: 'メール', body: 'etrs@kicc.co.kr' },
+          { title: '運営会社', body: 'KICC · 韓国情報通信' },
+        ],
+        footerText: 'KICC税金還付ストーリーボードに基づく多言語QRランディングページ · QRコード1つで4言語対応',
+        emptyMsg: 'URLを入力するとQRコードが生成されます。',
+      },
+      en: {
+        heroTitle: 'Incheon Airport Tax Refund Center',
+        heroSub: 'Alipay / WeChat Pay Instant Refund · Foreign Currency Cash · 24-hour In-Person Service',
+        safeTitle: 'Safe',
+        safeText: 'Verify your refund in person on the spot',
+        easyTitle: 'Easy',
+        easyText: 'Alipay · WeChat Pay · Cash — quick & simple',
+        fastTitle: 'Fast',
+        fastText: 'Real-time refund via kiosk QR scan',
+        currencies: ['KRW', 'USD', 'CNY', 'JPY'],
+        qrTitle: 'Generate QR Code',
+        qrDesc: 'Enter the public URL to generate your QR code.',
+        updateBtn: 'Update QR',
+        setupList: ['① Upload this HTML file to your web server.','② Enter the public URL in the input field.','③ Download the QR image for banners, POP displays, and signage.','④ Visitors scan the QR and switch among 4 languages on the page.'],
+        feat01Title: 'Airport Instant Refund Service Features',
+        feat01Desc: 'Alipay/WeChat Pay · Foreign Currency Cash · 24-hour In-Person Service Key Benefits',
+        featCards: [
+          { title: 'Alipay / WeChat Pay Refund', body: 'Quick refund in your own currency — confirm payment before departure' },
+          { title: 'Benefits of Airport Refund', body: 'Safer, more convenient, and faster real-time refund than downtown processing' },
+          { title: 'Counter + Kiosk', body: 'Immediate cash in 4 currencies at Gate 28 counter · Fast QR-scan processing at kiosks' },
+        ],
+        goodTitle: 'Airport Instant Refund',
+        goodList: ['24-hour in-person service for direct confirmation', 'Korean, EN, Chinese, Japanese support', 'Choose KRW, USD, CNY, or JPY', 'Fast, safe, and accurate real-time refund'],
+        badTitle: 'vs. Downtown / Mobile Refund',
+        badList: ['Direct confirmation at airport is difficult', 'Must contact original store separately', 'Card refund takes up to ~1 month after customs', 'Cannot change refund method on-site'],
+        promo01Title: 'Foreign Currency Promotion',
+        promo01Desc: 'Special gift for high-value cash refunds · Alipay/WeChat Pay instant refund guidance',
+        promoCards: [
+          { title: '★ Special Gift Promotion', body: 'Receive a special gift when claiming a high-value cash refund at the airport Tax Refund Center counter (₩5M–₩10M+)' },
+          { title: 'Airside Gate 28 Counter', body: '24-hour in-person service · Immediate on-site payment · Choose KRW, USD, CNY, or JPY' },
+          { title: 'Kiosk Real-Time Refund', body: 'Alipay and WeChat Pay users apply directly · Confirm payment before departure' },
+        ],
+        proc01Title: 'How to Use Tax Refund',
+        proc01Desc: 'Simple 5-step process from application to receiving your refund',
+        procSteps: [
+          { title: 'Select Language', body: 'Choose your preferred language on the kiosk or this page.' },
+          { title: 'Scan Passport', body: 'A passport scan is required to proceed with the refund.' },
+          { title: 'Scan Tax Slip', body: 'Regular receipts are not accepted — you must scan the tax refund slip.' },
+          { title: 'Customs Check', body: 'Required if refund is ₩75,000 or more, or if randomly selected for inspection.' },
+          { title: 'Receive Cash', body: 'After approval, receive cash or your selected currency immediately.' },
+        ],
+        noteLow: { title: 'Below ₩75,000 or marked X', text: 'STEP 01 → 02 → 03 → 05 · No customs check required' },
+        noteHigh: { title: '₩75,000 or more', text: 'STEP 01 → 02 → 03 → 04 (Customs) → 05' },
+        bus01Title: 'Easy Tax Free Tour Bus',
+        bus01Desc: 'Free tour bus service from shopping to the airport',
+        busCards: [
+          { title: 'Advance Reservation', body: 'Visit easytaxfree.co.kr or scan the QR and click the reservation button' },
+          { title: 'Destination', body: 'Shinsegae Yeongdeungpo Times Square Tax Refund Center · Free bus to the airport after shopping' },
+          { title: 'Service Features', body: 'Real-time refund for cash, Alipay, and WeChat Pay · Staff on-site · 1:1 support available' },
+        ],
+        contactTitle: 'Contact & Access',
+        contactCards: [
+          { title: 'Website', body: 'easytaxfree.co.kr' },
+          { title: 'Email', body: 'etrs@kicc.co.kr' },
+          { title: 'Operator', body: 'KICC · Korea Information & Communications' },
+        ],
+        footerText: 'Multilingual QR landing page based on the KICC tax refund storyboard · One QR code for 4-language access',
+        emptyMsg: 'Enter the public URL to generate a QR code.',
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const qrApi = (url) => `https://api.qrserver.com/v1/create-qr-code/?size=220x220&format=png&data=${encodeURIComponent(url)}`;
+
+    function detectLang() {
+      const p = new URLSearchParams(location.search).get('lang');
+      if (p && C[p]) return p;
+      const b = (navigator.language || '').toLowerCase();
+      if (b.startsWith('zh')) return 'zh';
+      if (b.startsWith('ja')) return 'ja';
+      if (b.startsWith('en')) return 'en';
+      return 'ko';
+    }
+
+    function cards(items, cls) {
+      return items.map(i => `<div class="${cls}"><h3>${i.title}</h3><p>${i.body}</p></div>`).join('');
+    }
+
+    function updateQR(lang) {
+      const t = C[lang];
+      const url = $('urlInput').value.trim();
+      const preview = $('qrPreview');
+      const urlText = $('qrUrlText');
+      const dl = $('dlBtn');
+      if (!url) {
+        preview.innerHTML = `<span>${t.emptyMsg}</span>`;
+        urlText.textContent = '';
+        dl.removeAttribute('href');
+        dl.removeAttribute('download');
+        return;
+      }
+      const src = qrApi(url);
+      preview.innerHTML = `<img src="${src}" alt="QR Code" width="220" height="220" style="display:block;" />`;
+      urlText.textContent = url;
+      dl.href = src;
+      dl.download = 'kicc-tax-refund-qr.png';
+    }
+
+    function render(lang) {
+      const t = C[lang];
+      document.documentElement.lang = { ko:'ko', zh:'zh', ja:'ja', en:'en' }[lang];
+      document.title = t.heroTitle + ' | KICC Tax Refund Center';
+
+      $('heroTitle').innerHTML = t.heroTitle.replace('세금환급센터','<span>세금환급센터</span>').replace('税退中心','<span>税退中心</span>').replace('税金還付センター','<span>税金還付センター</span>').replace('Tax Refund Center','<span>Tax Refund Center</span>');
+      $('heroSub').textContent = t.heroSub;
+      $('safeTitle').textContent = t.safeTitle;
+      $('safeText').textContent = t.safeText;
+      $('easyTitle').textContent = t.easyTitle;
+      $('easyText').textContent = t.easyText;
+      $('fastTitle').textContent = t.fastTitle;
+      $('fastText').textContent = t.fastText;
+      $('currencyPills').innerHTML = t.currencies.map(c => `<div class="pill">${c}</div>`).join('');
+
+      $('qrTitle').textContent = t.qrTitle;
+      $('qrDesc').textContent = t.qrDesc;
+      $('updateBtn').textContent = t.updateBtn;
+      $('setupList').innerHTML = t.setupList.map(s => `<li>${s}</li>`).join('');
+
+      $('feat01Title').textContent = t.feat01Title;
+      $('feat01Desc').textContent = t.feat01Desc;
+      $('featCards').innerHTML = cards(t.featCards, 'card');
+      $('goodTitle').textContent = t.goodTitle;
+      $('goodList').innerHTML = t.goodList.map(s => `<li>${s}</li>`).join('');
+      $('badTitle').textContent = t.badTitle;
+      $('badList').innerHTML = t.badList.map(s => `<li>${s}</li>`).join('');
+
+      $('promo01Title').textContent = t.promo01Title;
+      $('promo01Desc').textContent = t.promo01Desc;
+      $('promoCards').innerHTML = cards(t.promoCards, 'card');
+
+      $('proc01Title').textContent = t.proc01Title;
+      $('proc01Desc').textContent = t.proc01Desc;
+      $('procSteps').innerHTML = t.procSteps.map((s, i) =>
+        `<div class="process-step"><div class="step-no">${String(i+1).padStart(2,'0')}</div><h3>${s.title}</h3><p>${s.body}</p></div>`
+      ).join('');
+      $('procNotes').innerHTML = [t.noteLow, t.noteHigh].map(n =>
+        `<div class="flow-note"><strong>${n.title}</strong>${n.text}</div>`
+      ).join('');
+
+      $('bus01Title').textContent = t.bus01Title;
+      $('bus01Desc').textContent = t.bus01Desc;
+      $('busCards').innerHTML = cards(t.busCards, 'card');
+
+      $('contactTitle').textContent = t.contactTitle;
+      $('contactCards').innerHTML = t.contactCards.map(c =>
+        `<div class="contact-card"><h3>${c.title}</h3><p>${c.body}</p></div>`
+      ).join('');
+
+      $('footerText').textContent = t.footerText;
+
+      document.querySelectorAll('.lang-btn').forEach(btn =>
+        btn.classList.toggle('active', btn.dataset.lang === lang)
+      );
+      updateQR(lang);
+    }
+
+    let lang = detectLang();
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lang = btn.dataset.lang;
+        const u = new URL(location.href);
+        u.searchParams.set('lang', lang);
+        history.replaceState({}, '', u);
+        render(lang);
+      });
+    });
+
+    $('updateBtn').addEventListener('click', () => updateQR(lang));
+    $('urlInput').addEventListener('change', () => updateQR(lang));
+    $('urlInput').addEventListener('keyup', e => { if (e.key === 'Enter') updateQR(lang); });
+
+    // Auto-fill URL if served over HTTP
+    if (location.protocol.startsWith('http')) {
+      $('urlInput').value = location.origin + location.pathname;
+    }
+
+    render(lang);
+  </script>
+</body>
+</html>
